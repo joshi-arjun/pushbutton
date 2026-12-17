@@ -2,24 +2,56 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Push</title>
+<title>Push — a button, a count, a moment</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Push">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#e0e5ec" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#23262d" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#07070b">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-512.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<svg class="grain" aria-hidden="true"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<header>
+  <span class="tag">Nº <b id="no">000</b></span>
+  <span class="tag mid">Push&nbsp;Studio</span>
+  <span class="tag" id="clock">--:--</span>
+</header>
+
+<div class="ghost" id="ghost" aria-hidden="true">0</div>
+
 <main>
-  <button id="btn" aria-label="Push the button"><span class="dot"></span></button>
-  <p id="msg" aria-live="polite">You pushed the button <strong id="count">0</strong> times</p>
+  <button id="btn" aria-label="Push the button">
+    <span class="halo"></span>
+    <span class="rim"></span>
+    <span class="face"><span class="core"></span></span>
+    <span class="gloss"></span>
+  </button>
+
+  <p id="msg" aria-live="polite">
+    <span class="lead">You pushed the button</span>
+    <span class="num" id="count">0</span>
+    <span class="tail" id="tail">times</span>
+  </p>
+  <p class="note" id="note">Go on. Press it.</p>
 </main>
+
+<footer aria-hidden="true">
+  <div class="ticker"><div class="track">
+    <span>Push ✦ Press ✦ Tap ✦ Repeat ✦ Push ✦ Press ✦ Tap ✦ Repeat ✦ </span>
+    <span>Push ✦ Press ✦ Tap ✦ Repeat ✦ Push ✦ Press ✦ Tap ✦ Repeat ✦ </span>
+  </div></div>
+</footer>
+
+<!-- iOS 17.4+ haptic trick: toggling a switch checkbox gives a taptic tick -->
+<label class="haptic" aria-hidden="true"><input type="checkbox" switch id="hap"></label>
 <script src="app.js"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-const CACHE = 'pushbutton-v1';
+const CACHE = 'pushbutton-v2';
 const ASSETS = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {

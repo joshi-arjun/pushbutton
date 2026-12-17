@@ -1,11 +1,11 @@
 {
-  "name": "Pushbutton",
+  "name": "Push Studio",
   "short_name": "Push",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#e0e5ec",
-  "theme_color": "#e0e5ec",
+  "background_color": "#07070b",
+  "theme_color": "#07070b",
   "icons": [
     { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
